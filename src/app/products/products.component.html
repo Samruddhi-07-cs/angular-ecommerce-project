@@ -1,0 +1,73 @@
+<div class="products-container">
+  <h1>Our Products</h1>
+
+  <div class="content-wrapper">
+    <!-- Sidebar Filters -->
+    <aside class="sidebar">
+      <div class="filter-section">
+        <h3>Search</h3>
+        <input
+          type="text"
+          placeholder="Search products..."
+          class="search-input"
+          [ngModel]="searchTerm()"
+          (ngModelChange)="searchTerm.set($event)"
+        >
+      </div>
+
+      <div class="filter-section">
+        <h3>Category</h3>
+        <select [ngModel]="selectedCategory()" (ngModelChange)="selectedCategory.set($event)">
+          <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+        </select>
+      </div>
+
+      <div class="filter-section">
+        <h3>Price Range</h3>
+        <div class="price-range">
+          <input type="number" placeholder="Min" [ngModel]="minPrice()" (ngModelChange)="minPrice.set(+$event)">
+          <input type="number" placeholder="Max" [ngModel]="maxPrice()" (ngModelChange)="maxPrice.set(+$event)">
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h3>Sort By</h3>
+        <select [ngModel]="sortBy()" (ngModelChange)="sortBy.set($event)">
+          <option value="name">Name</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Rating</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- Products Grid -->
+    <main class="products-main">
+      <div class="products-grid">
+        <div *ngFor="let product of filteredProducts()" class="product-card">
+          <div class="product-image">
+            <img [src]="product.image" [alt]="product.name">
+            <div class="discount-badge" *ngIf="product.discount">{{ product.discount }}% OFF</div>
+          </div>
+          <div class="product-info">
+            <h3>{{ product.name }}</h3>
+            <div class="rating">
+              <span class="stars">
+                <span *ngFor="let star of [1,2,3,4,5]" [class.filled]="star <= product.rating">⭐</span>
+              </span>
+              <span class="rating-value">{{ product.rating }}</span>
+            </div>
+            <div class="price">
+              <span class="current-price">₹{{ product.price }}</span>
+              <span class="original-price" *ngIf="product.originalPrice">₹{{ product.originalPrice }}</span>
+            </div>
+            <div class="buttons">
+              <button class="view-details-btn" (click)="viewDetails(product)">View Details</button>
+              <button class="add-to-cart-btn" (click)="addToCart(product)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

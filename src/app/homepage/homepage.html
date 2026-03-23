@@ -1,0 +1,62 @@
+<!-- Hero Banner -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Welcome to E-Shop</h1>
+    <p>Discover amazing deals on thousands of products</p>
+    <div class="hero-offers">
+      <div class="offer-card">
+        <h3>30% OFF</h3>
+        <p>On Electronics</p>
+      </div>
+      <div class="offer-card">
+        <h3>Free Shipping</h3>
+        <p>Orders over ₹999</p>
+      </div>
+      <div class="offer-card">
+        <h3>Buy 1 Get 1</h3>
+        <p>On Fashion Items</p>
+      </div>
+    </div>
+    <a routerLink="/products" class="cta-btn">Shop Now</a>
+  </div>
+  <div class="hero-image">
+    <img src="https://picsum.photos/600/400?random=hero" alt="Shopping">
+  </div>
+</section>
+
+<!-- Categories Section -->
+<section class="categories">
+  <h2>Shop by Category</h2>
+  <div class="categories-grid">
+    <div *ngFor="let category of categories" class="category-card">
+      <div class="category-icon">{{ category.icon }}</div>
+      <h3>{{ category.name }}</h3>
+      <p>{{ category.count }} products</p>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products / Today's Deals -->
+<section class="featured-products">
+  <h2>Today's Deals</h2>
+  <div class="products-grid">
+    <div *ngFor="let product of featuredProducts" class="product-card">
+      <div class="product-image">
+        <img [src]="product.image" [alt]="product.name">
+        <div class="discount-badge">{{ product.discount }}% OFF</div>
+      </div>
+      <div class="product-info">
+        <h3>{{ product.name }}</h3>
+        <div class="rating">
+          <span class="stars">⭐⭐⭐⭐⭐</span>
+          <span class="rating-value">{{ product.rating }}</span>
+        </div>
+        <div class="price">
+          <span class="current-price">₹{{ product.price }}</span>
+          <span class="original-price">₹{{ product.originalPrice }}</span>
+        </div>
+        <button class="view-details-btn">View Details</button>
+      </div>
+    </div>
+  </div>
+</section>
