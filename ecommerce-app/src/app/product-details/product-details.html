@@ -1,0 +1,61 @@
+<div class="product-details" *ngIf="product">
+  <div class="breadcrumb">
+    <a routerLink="/products">Products</a> > {{ product.name }}
+  </div>
+
+  <div class="product-content">
+    <div class="product-images">
+      <div class="main-image">
+        <img [src]="selectedImage" [alt]="product.name">
+      </div>
+      <div class="thumbnail-images">
+        <img
+          *ngFor="let image of product.images"
+          [src]="image"
+          [alt]="product.name"
+          (click)="selectImage(image)"
+          [class.selected]="selectedImage === image"
+        >
+      </div>
+    </div>
+
+    <div class="product-info">
+      <h1>{{ product.name }}</h1>
+
+      <div class="rating">
+        <span class="stars">
+          <span *ngFor="let star of [1,2,3,4,5]" [class.filled]="star <= product.rating">⭐</span>
+        </span>
+        <span class="rating-value">{{ product.rating }}</span>
+      </div>
+
+      <div class="price">
+        <span class="current-price">₹{{ product.price }}</span>
+        <span class="original-price" *ngIf="product.originalPrice">₹{{ product.originalPrice }}</span>
+        <span class="discount" *ngIf="product.discount">{{ product.discount }}% OFF</span>
+      </div>
+
+      <div class="description">
+        <h3>Description</h3>
+        <p>{{ product.description }}</p>
+      </div>
+
+      <div class="features">
+        <h3>Features</h3>
+        <ul>
+          <li *ngFor="let feature of product.features">{{ feature }}</li>
+        </ul>
+      </div>
+
+      <div class="actions">
+        <button class="add-to-cart-btn" (click)="addToCart()">Add to Cart</button>
+        <button class="buy-now-btn">Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!product" class="not-found">
+  <h2>Product not found</h2>
+  <a routerLink="/products">Back to Products</a>
+</div>
